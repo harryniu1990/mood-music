@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>今日心情 · 音乐推荐</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="bg-gradient"></div>
+    <main class="app-shell">
+      <header class="app-header">
+        <div class="app-title-group">
+          <span class="app-badge">Today</span>
+          <h1 class="app-title">今日心情</h1>
+          <p class="app-subtitle">记录一下自己，现在的感觉</p>
+        </div>
+        <div class="app-now">
+          <div class="now-date" id="todayText"></div>
+        </div>
+      </header>
+
+      <section class="glass-panel main-panel">
+        <div class="panel-left">
+          <div class="panel-section">
+            <h2 class="section-title">此刻心情</h2>
+            <div class="mood-tags" id="moodTags">
+              <button class="chip chip-active" data-mood="愉悦">愉悦</button>
+              <button class="chip" data-mood="放松">放松</button>
+              <button class="chip" data-mood="平静">平静</button>
+              <button class="chip" data-mood="惊喜">惊喜</button>
+              <button class="chip" data-mood="治愈">治愈</button>
+              <button class="chip" data-mood="专注">专注</button>
+              <button class="chip" data-mood="低落">低落</button>
+              <button class="chip" data-mood="焦虑">焦虑</button>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <label class="field-label" for="moodIntensity">
+              情绪强度
+              <span class="field-tip" id="intensityText">适中</span>
+            </label>
+            <div class="slider-row">
+              <span class="slider-mark">轻</span>
+              <input
+                id="moodIntensity"
+                type="range"
+                min="1"
+                max="5"
+                step="1"
+                value="3"
+              />
+              <span class="slider-mark">强</span>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <label class="field-label" for="moodNote">
+              想多说一点？
+              <span class="field-hint">这些内容只保存在本地</span>
+            </label>
+            <textarea
+              id="moodNote"
+              class="mood-note"
+              rows="3"
+              placeholder="随便写点今天发生的事、遇到的人，或者只是一些碎碎念…"
+            ></textarea>
+          </div>
+
+          <div class="panel-actions">
+            <button id="saveMood" class="primary-btn">
+              记录今日心情
+            </button>
+            <button id="randomMood" class="ghost-btn">
+              随机一条心情
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-right">
+          <div class="panel-section">
+            <h2 class="section-title">
+              心情歌单
+              <span class="section-chip" id="currentMoodLabel">愉悦 · 适中</span>
+            </h2>
+            <p class="section-subtitle" id="recommendationIntro">
+              根据你此刻的感觉，挑了一些可能会喜欢的歌。
+            </p>
+          </div>
+
+          <div class="recommendation-list" id="recommendationList">
+            <!-- 动态渲染 -->
+          </div>
+
+          <div class="hint-row">
+            <span class="hint-dot"></span>
+            <span class="hint-text">
+              歌曲信息仅为推荐，不含实际音源，可在喜欢的音乐 App 中搜索收听。
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-panel history-panel">
+        <div class="panel-header-row">
+          <h2 class="section-title">最近的自己</h2>
+          <button id="clearHistory" class="link-btn">清空记录</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <!-- 动态渲染 -->
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
